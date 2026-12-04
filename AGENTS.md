@@ -39,6 +39,7 @@ The MVP is complete only when its features work together end-to-end, automated t
 - Prioritise data integrity, low idle CPU/RAM usage and reliable synchronisation over visual polish or additional features. Never mark simulated, incomplete or untested behaviour complete.
 
 ## Pull requests
+- The wiki is published from `docs/wiki/` (one Markdown file per page, plus `_Sidebar.md`) by the *Publish wiki* workflow on every merge to `main`, which replaces the wiki's contents. Update the relevant page there in the same PR when behaviour, settings or setup change; never edit the wiki on GitHub directly.
 - Base every PR on `main`; do not stack PRs on each other.
 - Every PR needs exactly one release label, or the `Release label` check fails: `release: fix` (bug fix), `release: minor` (new feature), `release: major` (breaking change) or `release: none` (docs, CI, no new version). Add other relevant labels too (`bug`, `enhancement`, `documentation`, `dependencies`, `go`, `accessibility`).
 - Get every check green (build, tests, `Release label`, CodeQL) before considering a PR done; fix failures rather than ignoring them.
