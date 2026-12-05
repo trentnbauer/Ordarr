@@ -83,7 +83,7 @@ func TestActivityShowsFinishTimesAndPlaylistLengths(t *testing.T) {
 	}
 	// The collection's History lists the same sync at the same (finish) time.
 	hist := request(h, "GET", "/collections/"+collection+"?tab=history", nil, session, csrf).Body.String()
-	if !strings.Contains(hist, clock(finished.Unix())) || strings.Contains(hist, clock(started.Unix())+"</span><span class=\"what") {
+	if !strings.Contains(hist, "<span class=\"when\">"+clock(finished.Unix())+"</span><span class=\"what") || strings.Contains(hist, "<span class=\"when\">"+clock(started.Unix())+"</span><span class=\"what") {
 		t.Error("History and Activity must list a sync under the same time")
 	}
 }
