@@ -59,8 +59,9 @@ func TestActivityShowsFinishTimesAndPlaylistLengths(t *testing.T) {
 	a.store.SavePlexConnection(ctx, store.PlexConnection{ID: "plex-1", Name: "Home Plex", BaseURL: "https://plex.example:32400", ClientID: "c", TokenCipher: a.vault.Seal("t", "plex:plex-1:token"), MachineID: "m", ServerName: "Plex", ServerVersion: "1"}, 0)
 	collection, _ := a.store.ImportCollection(ctx, store.Collection{Title: "Star Wars", Entries: []store.Entry{{ID: "a", Kind: "movie", Title: "M", Provider: "tmdb", ExternalID: "1"}}})
 	dest, _ := a.store.CreateDestination(ctx, collection, "plex-1", "authoritative", 0)
-	started := time.Date(2026, 11, 21, 22, 22, 0, 0, time.Local)
-	finished := time.Date(2026, 11, 21, 22, 31, 0, 0, time.Local)
+	// Relative to now and days apart, so clock() always labels start and finish differently (fixed dates both aged into "21 Nov").
+	finished := time.Now().Truncate(time.Minute)
+	started := finished.AddDate(0, 0, -10)
 	sj, _ := a.store.QueueJob(ctx, "sync", dest)
 	a.store.DB.Exec("UPDATE jobs SET state='succeeded',progress=28,message=?,created_at=?,finished_at=? WHERE id=?", "Playlist up to date · 28 items (Plex was scanned first)", started.Unix(), finished.Unix(), sj)
 	cj, _ := a.store.QueueJob(ctx, "scan", "plex-1")
