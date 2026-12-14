@@ -1,6 +1,6 @@
 # Development
 
-Requires Go 1.25 or newer, a C compiler (CGO SQLite), and Make. No Node, Redis, or
+Requires Go 1.26 or newer, a C compiler (CGO SQLite), and Make. No Node, Redis, or
 external database is required to run or build the application.
 
 ```sh
@@ -70,7 +70,7 @@ phases in order and keep each milestone runnable. Preserve deliberate repeats an
 missing entries when implementing collection ordering. Production adapters must use
 real service APIs; keep fixture-backed and live-server verification distinct.
 
-Use Go 1.25+, a C compiler and Make. Run `make check test build` and the native smoke
+Use Go 1.26+, a C compiler and Make. Run `make check test build` and the native smoke
 test before submitting changes. Docker/deployment changes also require building the
 image and running `python3 scripts/smoke.py --compose`. Add focused tests for behavior,
 update documentation, and check off only work that was implemented and verified.
