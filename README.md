@@ -13,6 +13,13 @@ Add a collection from **+ Add collection**: pick a watch order from the
 follow a URL or upload a file, choose a Plex server, and Ordarr creates the playlist.
 Missing items keep their place and slot in once Plex has them.
 
+## Screenshots
+
+![Your watch orders](docs/screenshots/home.webp)
+
+| ![A collection in order](docs/screenshots/collection.webp) | ![Adding a collection](docs/screenshots/add.webp) |
+|---|---|
+
 ## Quick start
 
 ```sh
